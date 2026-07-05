@@ -28,12 +28,12 @@ const App: React.FC = () => {
     currentUser?.role || UserRole.STUDENT
   );
 
-  const handleLoginSuccess = (user: User) => {
-    setCurrentUser(user);
-    setIsAuthMode(false);
-    localStorage.setItem('libro_user', JSON.stringify(user));
-    setView(user.role === UserRole.ADMIN ? 'dashboard' : 'catalog');
-  };
+  // const handleLoginSuccess = (user: User) => {
+  //   setCurrentUser(user);
+  //   setIsAuthMode(false);
+  //   localStorage.setItem('libro_user', JSON.stringify(user));
+  //   setView(user.role === UserRole.ADMIN ? 'dashboard' : 'catalog');
+  // };
 
   const handleLogout = () => {
     setCurrentUser(null);
