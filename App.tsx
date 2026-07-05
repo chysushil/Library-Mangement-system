@@ -24,16 +24,16 @@ const App: React.FC = () => {
   }, []);
 
   const viewModel = useLibraryViewModel(
-    currentUser?.id || '', 
+    currentUser?.id || '',
     currentUser?.role || UserRole.STUDENT
   );
 
-  // const handleLoginSuccess = (user: User) => {
-  //   setCurrentUser(user);
-  //   setIsAuthMode(false);
-  //   localStorage.setItem('libro_user', JSON.stringify(user));
-  //   setView(user.role === UserRole.ADMIN ? 'dashboard' : 'catalog');
-  // };
+  const handleLoginSuccess = (user: User) => {
+    setCurrentUser(user);
+    setIsAuthMode(false);
+    localStorage.setItem('libro_user', JSON.stringify(user));
+    setView(user.role === UserRole.ADMIN ? 'dashboard' : 'catalog');
+  };
 
   const handleLogout = () => {
     setCurrentUser(null);
@@ -52,19 +52,19 @@ const App: React.FC = () => {
   if (!currentUser) {
     return (
       <div className="relative">
-        <HomeView 
-          onGetStarted={() => setIsAuthMode(true)} 
-          onLogin={() => setIsAuthMode(true)} 
+        <HomeView
+          onGetStarted={() => setIsAuthMode(true)}
+          onLogin={() => setIsAuthMode(true)}
         />
-        
+
         {isAuthMode && (
-          <AuthView 
-            onLoginSuccess={handleLoginSuccess} 
-            showToast={viewModel.showToast} 
+          <AuthView
+            onLoginSuccess={handleLoginSuccess}
+            showToast={viewModel.showToast}
             onClose={() => setIsAuthMode(false)}
           />
         )}
-        
+
         <Toast messages={viewModel.toasts} onRemove={viewModel.removeToast} />
       </div>
     );
@@ -73,16 +73,16 @@ const App: React.FC = () => {
   // If logged in
   return (
     <>
-      <Layout 
-        role={currentUser.role} 
-        currentView={view} 
-        onNavigate={setView} 
+      <Layout
+        role={currentUser.role}
+        currentView={view}
+        onNavigate={setView}
         onLogout={handleLogout}
         user={currentUser}
       >
         {view === 'dashboard' && (
-          <DashboardView 
-            role={currentUser.role} 
+          <DashboardView
+            role={currentUser.role}
             stats={viewModel.getDashboardStats()}
             recentTransactions={viewModel.transactions.slice(0, 5)}
             calculateFine={viewModel.calculateFine}
@@ -91,7 +91,7 @@ const App: React.FC = () => {
         )}
 
         {view === 'catalog' && (
-          <CatalogView 
+          <CatalogView
             books={viewModel.filteredBooks}
             searchTerm={viewModel.searchTerm}
             setSearchTerm={viewModel.setSearchTerm}
@@ -102,7 +102,7 @@ const App: React.FC = () => {
         )}
 
         {view === 'books' && currentUser.role === UserRole.ADMIN && (
-          <BookManagementView 
+          <BookManagementView
             books={viewModel.books}
             onSave={viewModel.handleSaveBook}
             onDelete={viewModel.handleDeleteBook}
@@ -110,8 +110,8 @@ const App: React.FC = () => {
         )}
 
         {view === 'my-books' && (
-          <DashboardView 
-            role={UserRole.STUDENT} 
+          <DashboardView
+            role={UserRole.STUDENT}
             stats={viewModel.getDashboardStats()}
             recentTransactions={viewModel.transactions}
             onReturn={viewModel.handleReturn}
@@ -121,8 +121,8 @@ const App: React.FC = () => {
         )}
 
         {view === 'transactions' && (
-          <DashboardView 
-            role={UserRole.ADMIN} 
+          <DashboardView
+            role={UserRole.ADMIN}
             stats={viewModel.getDashboardStats()}
             recentTransactions={viewModel.transactions}
             calculateFine={viewModel.calculateFine}
@@ -131,9 +131,9 @@ const App: React.FC = () => {
         )}
 
         {view === 'profile' && (
-          <ProfileView 
-            user={currentUser} 
-            onUpdate={handleUserUpdate} 
+          <ProfileView
+            user={currentUser}
+            onUpdate={handleUserUpdate}
             showToast={viewModel.showToast}
           />
         )}
